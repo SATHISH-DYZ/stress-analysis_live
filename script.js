@@ -4,13 +4,17 @@ const stressLevelValue = document.getElementById('stressLevelValue');
 const stressScoreValue = document.getElementById('stressScoreValue');
 const loadingOverlay = document.getElementById('loading');
 
-const API_ENDPOINT = 'http://localhost:8000/analyze';
+const API_ENDPOINT = 'https://489t3f0kga.execute-api.us-east-1.amazonaws.com/strees/root';
 let isAnalyzing = false;
 
 // Initialize Webcam
 async function initCamera() {
     try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                facingMode: 'user' // Prefer front camera on mobile
+            }
+        });
         video.srcObject = stream;
 
         // Start analysis loop once video is playing
